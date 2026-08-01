@@ -1,0 +1,14 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+downloads/
+*.log
+
+# `libvideodec.so` comes from the official client and is not redistributed.
+doubao_watermark_free/vendor/
+*.so

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>小浣熊无水印下载</title>
+    <link rel="icon" href="/static/assets/b2/mascot-idle.png" type="image/png" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-block">
+          <div class="brand-row">
+            <h1>小浣熊<strong>无水印</strong>下载</h1>
+          </div>
+          <p>粘贴豆包分享链接，解析后直接预览和下载。</p>
+        </div>
+        <button
+          class="tutorial-trigger"
+          type="button"
+          id="tutorialButton"
+          aria-haspopup="dialog"
+          aria-controls="tutorialDialog"
+        >
+          使用教程
+        </button>
+      </header>
+      <img
+        id="mascotImage"
+        class="mascot-companion"
+        src="/static/assets/b2/mascot-idle.png"
+        alt="小浣熊素材助手"
+      />
+
+      <section class="workspace" aria-labelledby="parse-title">
+        <div class="input-panel">
+          <form id="parseForm" class="parse-form">
+            <div class="field-group">
+              <label id="parse-title" for="linkInput">豆包分享链接</label>
+              <textarea
+                id="linkInput"
+                name="url"
+                rows="1"
+                wrap="off"
+                spellcheck="false"
+                placeholder="https://www.doubao.com/thread/..."
+                autocomplete="off"
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button class="primary" type="submit" id="parseButton">解析</button>
+              <button class="ghost" type="button" id="clearButton">清空</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="status-band" id="statusBand" aria-live="polite"></section>
+      <section class="result-band" id="resultBand" aria-live="polite">
+        <div class="result-shell" id="resultShell" data-state="idle">
+          <div class="result-head">
+            <div>
+              <h2 id="resultTitle">视频预览</h2>
+            </div>
+          </div>
+          <article class="resource-card video-resource">
+            <div class="resource-body">
+              <div class="resource-title-line">
+                <h3 id="resourceTitle">等待解析</h3>
+                <span class="quality-badge" id="qualityBadge" hidden></span>
+                <div
+                  class="resource-switcher"
+                  id="resourceSwitcher"
+                  role="tablist"
+                  aria-label="解析到的资源"
+                  hidden
+                ></div>
+              </div>
+              <div class="resource-actions">
+                <a class="download-link is-disabled" id="downloadLink" href="#" aria-disabled="true" tabindex="-1">下载</a>
+                <a class="secondary open-link is-disabled" id="openLink" href="#" target="_blank" rel="noreferrer" aria-disabled="true" tabindex="-1">新窗口播放</a>
+                <button class="ghost copy-button" type="button" id="copyButton" disabled>复制地址</button>
+              </div>
+            </div>
+            <div class="resource-preview">
+              <div class="video-stage media-stage stage-idle" id="mediaStage">
+                <div class="stage-layer">
+                  <div class="stage-art" aria-hidden="true"></div>
+                  <h3>等待解析</h3>
+                  <p>粘贴豆包分享链接后，结果会显示在这里。</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <dialog
+      class="tutorial-dialog"
+      id="tutorialDialog"
+      aria-labelledby="tutorialTitle"
+    >
+      <div class="tutorial-frame">
+        <header class="tutorial-header">
+          <div>
+            <p class="tutorial-kicker" id="tutorialStepLabel">步骤 1 / 4</p>
+            <h2 id="tutorialTitle">如何获取并解析豆包分享链接</h2>
+          </div>
+          <button
+            class="tutorial-close"
+            type="button"
+            id="tutorialCloseButton"
+            aria-label="关闭教程"
+            title="关闭教程"
+          >
+            ×
+          </button>
+        </header>
+
+        <div class="tutorial-tabs" role="tablist" aria-label="教程步骤">
+          <button type="button" role="tab" id="tutorialTab1" aria-controls="tutorialPanel1" aria-selected="true" data-tutorial-target="1">找到分享入口</button>
+          <button type="button" role="tab" id="tutorialTab2" aria-controls="tutorialPanel2" aria-selected="false" data-tutorial-target="2" tabindex="-1">选择并复制链接</button>
+          <button type="button" role="tab" id="tutorialTab3" aria-controls="tutorialPanel3" aria-selected="false" data-tutorial-target="3" tabindex="-1">粘贴并解析</button>
+          <button type="button" role="tab" id="tutorialTab4" aria-controls="tutorialPanel4" aria-selected="false" data-tutorial-target="4" tabindex="-1">确认并下载</button>
+        </div>
+
+        <div class="tutorial-viewport">
+          <figure
+            class="tutorial-step"
+            id="tutorialPanel1"
+            role="tabpanel"
+            aria-labelledby="tutorialTab1"
+            data-tutorial-step="1"
+          >
+            <img
+              src="/static/assets/tutorial/step-1-open-share.webp"
+              width="2048"
+              height="1169"
+              alt="在豆包对话中找到分享按钮或右上角分享入口"
+              loading="lazy"
+            />
+            <figcaption>在生成内容所在的回答区域找到分享按钮，也可以从右上角菜单进入分享页。</figcaption>
+          </figure>
+          <figure
+            class="tutorial-step"
+            id="tutorialPanel2"
+            role="tabpanel"
+            aria-labelledby="tutorialTab2"
+            data-tutorial-step="2"
+            hidden
+          >
+            <img
+              src="/static/assets/tutorial/step-2-copy-link.webp"
+              width="2048"
+              height="1169"
+              alt="在豆包分享页选择目标视频并复制链接"
+              loading="lazy"
+            />
+            <figcaption>勾选需要下载的视频，然后点击页面右下角的“复制链接”。</figcaption>
+          </figure>
+          <figure
+            class="tutorial-step"
+            id="tutorialPanel3"
+            role="tabpanel"
+            aria-labelledby="tutorialTab3"
+            data-tutorial-step="3"
+            hidden
+          >
+            <img
+              src="/static/assets/tutorial/step-3-parse-link.webp"
+              width="2048"
+              height="1012"
+              alt="将豆包分享链接粘贴到小浣熊无水印下载并点击解析"
+              loading="lazy"
+            />
+            <figcaption>粘贴完整的 `thread` 分享链接并点击“解析”，预览区会保持在原位等待结果。</figcaption>
+          </figure>
+          <figure
+            class="tutorial-step"
+            id="tutorialPanel4"
+            role="tabpanel"
+            aria-labelledby="tutorialTab4"
+            data-tutorial-step="4"
+            hidden
+          >
+            <img
+              src="/static/assets/tutorial/step-4-confirm-download.jpg"
+              width="2048"
+              height="1084"
+              alt="确认解析结果后点击下载按钮保存无水印视频"
+              loading="lazy"
+            />
+            <figcaption>确认预览内容正确后，点击橙色“下载”按钮保存无水印视频。</figcaption>
+          </figure>
+        </div>
+
+        <footer class="tutorial-footer">
+          <button class="secondary" type="button" id="tutorialPreviousButton" disabled>上一步</button>
+          <button class="primary" type="button" id="tutorialNextButton">下一步</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <script src="/static/app.js" type="module"></script>
+  </body>
+</html>
